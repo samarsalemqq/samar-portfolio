@@ -12,7 +12,7 @@ export default function Projects() {
     <section id="projects" className="container-site py-14 lg:py-20">
       <SectionHeading title={t.projects.title} description={t.projects.description} />
 
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-x-6 gap-y-14 pt-10 md:grid-cols-2 lg:grid-cols-3">
         {projects
           .filter((project) => project.published)
           .map((project) => (

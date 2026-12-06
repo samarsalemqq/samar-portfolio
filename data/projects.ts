@@ -134,7 +134,7 @@ export const projects: Project[] = [
       "Figma",
     ],
     description:
-      "A redesign and rebuild of the Riyadh Contemporary Arabic Lexicon app from the King Salman Global Academy for Arabic Language, with more than 120,000 linguistic entries. The work covered improving the user experience, rebuilding the interfaces, and developing interactive features including voice search and camera lookup, along with a native iOS Share Extension, and integrating the app with APIs and local storage services.",
+      "A redesign and rebuild of the Riyadh Contemporary Arabic Lexicon app, with more than 120,000 entries, adding voice and camera search.",
     roleTitle: "Mobile App Developer & UI/UX Designer",
     overview:
       "A redesign and rebuild of the Riyadh Contemporary Arabic Lexicon app from the King Salman Global Academy for Arabic Language, with more than 120,000 linguistic entries. I rebuilt the app's experience and interfaces and developed a new version with React Native, Expo, and TypeScript, adding smart search features and integrating native iOS technologies to deliver a complete language experience.",
@@ -220,6 +220,7 @@ export const projects: Project[] = [
  slug: "stepaware",
  icon: "/images/projects/icons/stepaware-icon.png",
  iconIsLogo: true,
+ galleryFramed: true,
 title: "StepAware",
 published: true,
 category: "IoT & Embedded Systems",
@@ -233,13 +234,13 @@ tech: [
 ],
 
 description:
-  "A smart wearable bracelet designed to improve safe navigation and emergency response for blind people.",
+  "A smart wearable bracelet: a hardware device built with Arduino to improve safe navigation and emergency response for blind people.",
 
 roleTitle:
   "Hardware & Software Developer",
 
 overview:
-  "StepAware is a smart wearable bracelet developed as my graduation project to support blind people in navigating their surroundings more safely. The system combines ultrasonic sensors for obstacle detection with GPS tracking and Telegram integration, allowing emergency contacts to receive the user's live location when assistance is needed.",
+  "StepAware is a smart wearable bracelet, a hardware device built with Arduino, that I developed as my graduation project to support blind people in navigating their surroundings more safely. The system combines ultrasonic sensors for obstacle detection with GPS tracking and Telegram integration, allowing emergency contacts to receive the user's live location when assistance is needed.",
 
 problem:
   "Blind people can face difficulties detecting nearby obstacles and quickly sharing their location during emergency situations, limiting their independence and delaying assistance.",

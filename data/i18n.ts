@@ -37,6 +37,8 @@ const en = {
     lead: "Native iOS with SwiftUI, and cross-platform with React Native.",
     viewProjects: "View my projects",
     downloadCv: "Download CV",
+    pauseScreens: "Stop the screens",
+    playScreens: "Play the screens",
   },
   projects: {
     title: "Selected projects",
@@ -61,6 +63,21 @@ const en = {
     screenshots: "Screenshots",
     screenshotAlt: "screenshot",
     notFound: "Project not found",
+  },
+  awards: {
+    title: "Awards",
+    items: [
+      {
+        title: "Silver medal at SAIF",
+        event: "SAIF, the global security and innovation exhibition and competition",
+        year: "2026",
+        description:
+          "Team Suhail won second place.",
+        project: "suhail",
+        image: "/images/awards/saif-silver-medal.jpg",
+        imageAlt: "The SAIF silver medal in its case, in front of the Suhail poster",
+      },
+    ],
   },
   experience: {
     title: "Where I've worked",
@@ -119,9 +136,10 @@ const en = {
     },
   },
   contact: {
-    title: "Let's take your idea to the App Store",
+    title: "Every app started with a message",
     body: "Hiring for your team, or have an app to build? I can carry it from the first design to release.",
-    email: "Email me",
+    message: "Hi Samar, I have an idea…",
+    email: "Send it",
   },
   notFound: {
     title: "Page not found",
@@ -165,6 +183,8 @@ const ar: Dictionary = {
     lead: "تطبيقات iOS أصلية بـSwiftUI، وتطبيقات متعددة المنصات بـReact Native.",
     viewProjects: "شاهد مشاريعي",
     downloadCv: "حمّل السيرة الذاتية",
+    pauseScreens: "إيقاف الشاشات",
+    playScreens: "تشغيل الشاشات",
   },
   projects: {
     title: "مشاريع مختارة",
@@ -188,6 +208,21 @@ const ar: Dictionary = {
     screenshots: "لقطات من التطبيق",
     screenshotAlt: "لقطة شاشة",
     notFound: "المشروع غير موجود",
+  },
+  awards: {
+    title: "الجوائز",
+    items: [
+      {
+        title: "الميدالية الفضية في «سيف»",
+        event: "معرض ومسابقة الأمن والابتكار العالمية «سيف»",
+        year: "2026",
+        description:
+          "فاز فريق سهيل بالمركز الثاني.",
+        project: "suhail",
+        image: "/images/awards/saif-silver-medal.jpg",
+        imageAlt: "ميدالية «سيف» الفضية في علبتها أمام ملصق مشروع سهيل",
+      },
+    ],
   },
   experience: {
     title: "أين عملت",
@@ -246,9 +281,10 @@ const ar: Dictionary = {
     },
   },
   contact: {
-    title: "لنوصل فكرتك إلى App Store",
+    title: "كل تطبيق بدأ برسالة",
     body: "سواء كنت تبحث عن مطوّرة لفريقك أو لديك تطبيق تريد بناءه، أتولّاه من أول تصميم حتى الإطلاق.",
-    email: "راسلني",
+    message: "مرحباً سمر، عندي فكرة…",
+    email: "أرسلها",
   },
   notFound: {
     title: "الصفحة غير موجودة",

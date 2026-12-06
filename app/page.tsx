@@ -2,6 +2,7 @@ import Hero from "@/components/Hero";
 import About from "@/components/About";
 import Projects from "@/components/Projects";
 import Experience from "@/components/Experience";
+import Awards from "@/components/Awards";
 import Skills from "@/components/Skills";
 import Contact from "@/components/Contact";
 import MotionDirector from "@/components/MotionDirector";
@@ -20,6 +21,7 @@ export default function HomePage() {
       <MotionDirector />
       <Hero />
       <Projects />
+      <Awards />
       <Experience />
       <About />
       <Skills />
