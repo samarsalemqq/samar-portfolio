@@ -36,6 +36,8 @@ export interface Project {
   learnings: string;
   cover: string;
   gallery: string[];
+  /** The screenshots already include a phone frame, so the hero phone crops it off. */
+  galleryFramed?: boolean;
   links: ProjectLinks;
   featured?: boolean;
 

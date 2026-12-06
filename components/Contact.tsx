@@ -1,4 +1,5 @@
-import { Github, Linkedin, Mail } from "lucide-react";
+import { Github, Linkedin } from "lucide-react";
+import ContactComposer from "@/components/ContactComposer";
 import { siteConfig } from "@/data/siteConfig";
 import { getDictionary } from "@/lib/preferences";
 
@@ -28,14 +29,13 @@ export default function Contact() {
           {t.contact.body}
         </p>
 
-        <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
-          <a
-            href={`mailto:${siteConfig.email}`}
-            className="btn-shine inline-flex min-h-12 items-center gap-2 rounded-full bg-accent px-7 text-sm font-medium text-accent-ink transition-colors hover:bg-accent-dark"
-          >
-            <Mail size={17} aria-hidden="true" />
-            {t.contact.email}
-          </a>
+        <ContactComposer
+          text={t.contact.message}
+          href={`mailto:${siteConfig.email}?body=${encodeURIComponent(t.contact.message)}`}
+          sendLabel={t.contact.email}
+        />
+
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
           <a
             href={siteConfig.github}
             target="_blank"
