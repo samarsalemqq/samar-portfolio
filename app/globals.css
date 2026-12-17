@@ -5,27 +5,66 @@
 :root,
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --night: 13 19 32;
-  --surface: 21 29 47;
-  --raised: 26 35 54;
-  --line: 42 54 80;
-  --ink: 243 240 233;
-  --soft: 214 219 228;
-  --muted: 169 179 196;
-  --sand-text: 232 194 122;
-  --halo: 64 104 214;
+  /* Plum night: warm plum-black, cream text, apricot accent */
+  --night: 23 17 29;
+  --surface: 33 25 41;
+  --raised: 44 34 54;
+  --line: 66 52 80;
+  --ink: 247 239 227;
+  --soft: 224 213 201;
+  --muted: 178 165 180;
+  --sand-text: 246 182 115;
+  --halo: 240 164 93;
+  --accent: 240 164 93;
+  --accent-dark: 217 136 74;
+  --accent-ink: 27 18 32;
 }
 :root[data-theme="light"] {
   color-scheme: light;
-  --night: 238 242 249;
-  --surface: 255 255 255;
-  --raised: 228 234 244;
-  --line: 212 220 234;
-  --ink: 20 29 51;
-  --soft: 47 58 82;
-  --muted: 76 88 112;
-  --sand-text: 125 87 16;
-  --halo: 217 164 65;
+  /* Cream paper with plum ink */
+  --night: 245 239 229;
+  --surface: 252 249 243;
+  --raised: 236 227 214;
+  --line: 219 207 191;
+  --ink: 33 22 40;
+  --soft: 62 47 70;
+  --muted: 96 82 99;
+  --sand-text: 150 74 18;
+  --halo: 240 164 93;
+  --accent: 240 164 93;
+  --accent-dark: 217 136 74;
+  --accent-ink: 27 18 32;
+}
+
+/* A band that flips to the other theme, so the page alternates night and paper. */
+.band-flip {
+  --night: 245 239 229;
+  --surface: 252 249 243;
+  --raised: 236 227 214;
+  --line: 219 207 191;
+  --ink: 33 22 40;
+  --soft: 62 47 70;
+  --muted: 96 82 99;
+  --sand-text: 150 74 18;
+  background-color: rgb(var(--night));
+  color: rgb(var(--ink));
+}
+:root[data-theme="light"] .band-flip {
+  --night: 23 17 29;
+  --surface: 33 25 41;
+  --raised: 44 34 54;
+  --line: 66 52 80;
+  --ink: 247 239 227;
+  --soft: 224 213 201;
+  --muted: 178 165 180;
+  --sand-text: 246 182 115;
+}
+
+/* Editorial headings in Instrument Serif. */
+.font-display {
+  font-family: var(--font-serif), Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
 }
 
 html {
@@ -41,14 +80,10 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid #d9a441;
+  outline: 2px solid rgb(var(--accent));
   outline-offset: 3px;
 }
 
-/* Arabic letters must stay joined, so tracking never applies there. */
-[dir="rtl"] [class*="tracking-"] {
-  letter-spacing: 0;
-}
 
 /* Thin, subtle scrollbar that fits the dark theme */
 ::-webkit-scrollbar {
@@ -263,7 +298,7 @@ html[data-motion="on"] .motion-page [data-reveal].is-in .split-part {
   right: 8%;
   width: 46rem;
   height: 46rem;
-  background: radial-gradient(circle, rgba(217, 164, 65, 0.2), transparent 62%);
+  background: radial-gradient(circle, rgb(var(--accent) / 0.2), transparent 62%);
 }
 .aurora-blob--blue {
   top: 22%;
@@ -313,7 +348,7 @@ html[data-motion="on"] .motion-page [data-reveal].is-in .split-part {
 .spot::after {
   background: radial-gradient(
     600px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(217, 164, 65, 0.09),
+    rgb(var(--accent) / 0.09),
     transparent 45%
   );
 }
@@ -380,134 +415,138 @@ html[data-motion="on"] .motion-page [data-reveal].is-in .split-part {
   transform-origin: left;
   transform: scaleX(var(--scroll, 0));
 }
-[dir="rtl"] .scroll-progress {
-  transform-origin: right;
-}
 
-/* Project folders (components/ProjectCard.tsx): a gold folder with the
-   app's screens tucked inside, sliding out and fanning open on hover. */
-.folder {
+/* Project rows (components/ProjectCard.tsx): text on one side, the app's
+   screens large on a soft stage on the other. Rows alternate sides. */
+.work {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  padding-top: 112px;
-  isolation: isolate;
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
 }
-.folder-back {
-  position: absolute;
-  inset: 22px 0 0;
-  z-index: -2;
-  border-radius: 6px 26px 26px 26px;
-  background: linear-gradient(180deg, #d9a441, #b9862c);
+@media (min-width: 1024px) {
+  .work {
+    grid-template-columns: 5fr 7fr;
+    gap: 4rem;
+  }
+  .work--flip .work-text {
+    order: 2;
+  }
 }
-/* The folder's tab, on the leading edge. */
-.folder-back::before {
+.work-stage {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 2rem;
+  background:
+    radial-gradient(70% 60% at 50% 110%, rgb(var(--accent) / 0.3), transparent 70%),
+    rgb(var(--surface));
+  border: 1px solid rgb(var(--line));
+  transition: border-color 0.4s;
+}
+/* A soft light that follows the pointer across the stage. */
+.work-stage::before {
   content: "";
   position: absolute;
-  bottom: 100%;
-  inset-inline-start: 0;
-  width: 42%;
-  height: 22px;
-  border-radius: 14px 14px 0 0;
-  background: #d9a441;
+  inset: 0;
+  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 30%), rgb(var(--accent) / 0.16), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.4s;
 }
-[dir="rtl"] .folder-back {
-  border-radius: 26px 6px 26px 26px;
+.work:hover .work-stage::before {
+  opacity: 1;
 }
-.folder-papers {
+/* The screens drift a little against the scroll, for depth. */
+.work-shots {
   position: absolute;
-  top: 40px;
-  left: 0;
-  right: 0;
-  z-index: -1;
-  height: 190px;
+  inset: 0;
+  transform: translateY(calc((0.5 - var(--scrub, 0.5)) * 48px));
 }
-.folder-paper {
-  --x: 0px;
-  --r: 0deg;
+.work-shot {
   position: absolute;
-  top: 0;
-  left: calc(50% - 46px + var(--x));
-  width: 92px;
+  top: 50%;
+  left: 50%;
+  width: 29%;
   aspect-ratio: 9 / 19.5;
   overflow: hidden;
-  border: 3px solid #f3f0e9;
-  border-radius: 14px;
-  background: #000;
-  box-shadow: 0 10px 24px -10px rgb(5 10 24 / 0.6);
-  transform: translateY(0) rotate(var(--r));
-  transition: transform 0.55s cubic-bezier(0.34, 1.4, 0.64, 1);
+  border-radius: 1.5rem;
+  border: 3px solid rgb(var(--ink) / 0.92);
+  background: rgb(var(--night));
+  box-shadow: 0 28px 50px -24px rgb(0 0 0 / 0.6);
+  transform: translate(calc(-50% + var(--x) * 80%), -50%) scale(0.94);
+  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.folder-paper img {
+.work-shot:not([data-side]) {
+  z-index: 1;
+  transform: translate(-50%, -50%);
+}
+.work-shot img {
   object-fit: cover;
 }
-.folder-paper.is-framed img {
-  transform: scale(1.12);
+.work-shot.is-framed {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  filter: drop-shadow(0 24px 30px rgb(0 0 0 / 0.45));
 }
-.folder-paper[data-slot="0"] {
-  --x: -62px;
-  --r: -5deg;
+.work-shot.is-framed img {
+  object-fit: contain;
 }
-.folder-paper[data-slot="2"] {
-  --x: 62px;
-  --r: 5deg;
+/* On hover the screens spread and turn slightly, like a hand of cards. */
+.work:hover .work-shot,
+.work:focus-within .work-shot {
+  transform: translate(calc(-50% + var(--x) * 92%), -52%) scale(0.96);
 }
-.folder-papers:has([data-slot="0"]):not(:has([data-slot="1"])) .folder-paper {
-  --x: -36px;
+.work:hover .work-shot:not([data-side]),
+.work:focus-within .work-shot:not([data-side]) {
+  transform: translate(-50%, -53%) scale(1.03);
 }
-.folder-papers:has([data-slot="0"]):not(:has([data-slot="1"])) .folder-paper[data-slot="2"] {
-  --x: 36px;
+.work:hover .work-shot[data-side="start"],
+.work:focus-within .work-shot[data-side="start"] {
+  transform: translate(calc(-50% + var(--x) * 92%), -50%) rotate(-5deg) scale(0.96);
 }
-.folder:hover .folder-paper,
-.folder:focus-within .folder-paper {
-  transform: translateY(-58px) rotate(calc(var(--r) * 2.4));
+.work:hover .work-shot[data-side="end"],
+.work:focus-within .work-shot[data-side="end"] {
+  transform: translate(calc(-50% + var(--x) * 92%), -50%) rotate(5deg) scale(0.96);
 }
-.folder:hover .folder-paper[data-slot="1"],
-.folder:focus-within .folder-paper[data-slot="1"] {
-  transform: translateY(-72px);
+/* A slow, staggered float keeps the screens alive at rest. */
+[data-motion="on"] .work-shot {
+  animation: work-float 6s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -2s);
 }
-.folder-front {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  padding: 22px 22px 18px;
-  border: 1px solid rgb(var(--line));
-  border-radius: 22px;
-  background: rgb(var(--surface));
-  box-shadow: 0 -12px 28px -18px rgb(5 10 24 / 0.55);
-  transition: border-color 0.3s;
+@keyframes work-float {
+  50% {
+    translate: 0 -10px;
+  }
 }
-.folder:hover .folder-front,
-.folder:focus-within .folder-front {
-  border-color: #d9a441;
+.work:hover .work-stage,
+.work:focus-within .work-stage {
+  border-color: rgb(var(--accent) / 0.6);
 }
-/* The title link covers the whole folder, so any click opens the project. */
-.folder-link::after {
+/* The title link covers the whole row, so any click opens the project. */
+.work-link::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: 1;
 }
-.folder-link:focus-visible {
+.work-link:focus-visible {
   outline: none;
 }
-.folder:has(.folder-link:focus-visible) .folder-front {
-  outline: 2px solid #d9a441;
-  outline-offset: 3px;
+.work:has(.work-link:focus-visible) .work-stage {
+  outline: 2px solid rgb(var(--accent));
+  outline-offset: 4px;
 }
-.folder-arrow {
-  transition: transform 0.3s ease-out;
+.work-cta svg {
+  transition: transform 0.3s;
 }
-.folder:hover .folder-arrow {
-  transform: rotate(45deg);
-}
-[dir="rtl"] .folder:hover .folder-arrow {
-  transform: rotate(-45deg);
+.work:hover .work-cta svg {
+  transform: translate(2px, -2px);
 }
 @media (prefers-reduced-motion: reduce) {
-  .folder-paper,
-  .folder-arrow {
+  .work-shot,
+  .work-cta svg {
     transition: none;
   }
 }
@@ -707,7 +746,7 @@ html[data-motion="on"] .motion-page [data-reveal].is-in .award-photo::after {
   top: -5px;
   width: 64px;
   height: 64px;
-  border: 2px solid #d9a441;
+  border: 2px solid rgb(var(--accent));
   border-radius: 26%;
   opacity: 0;
   transition: opacity 0.3s;
@@ -831,8 +870,8 @@ html[data-motion="on"] .motion-page [data-reveal].is-in .award-photo::after {
 }
 .composer:hover,
 .composer:focus-visible {
-  border-color: #d9a441;
-  box-shadow: 0 0 0 4px rgba(217, 164, 65, 0.12);
+  border-color: rgb(var(--accent));
+  box-shadow: 0 0 0 4px rgb(var(--accent) / 0.12);
 }
 .composer-text {
   flex: 1;
@@ -848,7 +887,7 @@ html[data-motion="on"] .motion-page [data-reveal].is-in .award-photo::after {
   height: 1.15em;
   margin-inline-start: 2px;
   vertical-align: -0.2em;
-  background: #d9a441;
+  background: rgb(var(--accent));
   animation: composer-blink 1s steps(1) infinite;
 }
 .composer-send {
@@ -863,8 +902,8 @@ html[data-motion="on"] .motion-page [data-reveal].is-in .award-photo::after {
   transition: background-color 0.35s, color 0.35s, transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.4);
 }
 .composer.is-ready .composer-send {
-  background: #d9a441;
-  color: #0d1320;
+  background: rgb(var(--accent));
+  color: rgb(var(--accent-ink));
   transform: scale(1.06);
 }
 .composer.is-ready:hover .composer-send {
@@ -880,6 +919,85 @@ html[data-motion="on"] .motion-page [data-reveal].is-in .award-photo::after {
     animation: none;
   }
   .composer-send {
+    transition: none;
+  }
+}
+
+/* Word strip (components/WordStrip.tsx): slides with the scroll via --scrub. */
+.word-strip {
+  overflow: hidden;
+  border-block: 1px solid rgb(var(--line));
+  padding-block: 1.4rem;
+}
+.word-strip-track {
+  display: flex;
+  width: max-content;
+  gap: 2.5rem;
+  transform: translateX(calc(var(--scrub, 0.3) * -28%));
+  will-change: transform;
+}
+.word-strip-track > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.5rem;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: clamp(2.6rem, 6vw, 5rem);
+  line-height: 1;
+  white-space: nowrap;
+  color: rgb(var(--ink));
+}
+.word-strip-track > span.is-outline {
+  font-style: italic;
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(var(--accent));
+}
+.word-strip-star {
+  font-size: 0.45em;
+  color: rgb(var(--accent));
+  -webkit-text-stroke: 0;
+}
+
+/* Experience rows: a thin accent line draws across the top on hover. */
+.exp-row {
+  position: relative;
+}
+.exp-row::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  height: 1px;
+  width: 100%;
+  background: rgb(var(--accent));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.exp-row:hover::before {
+  transform: scaleX(1);
+}
+.skill-row {
+  position: relative;
+}
+.skill-row::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  height: 1px;
+  width: 100%;
+  background: rgb(var(--accent));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.skill-row:hover::before {
+  transform: scaleX(1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .exp-row::before,
+  .skill-row::before,
+  .work-shot {
     transition: none;
   }
 }

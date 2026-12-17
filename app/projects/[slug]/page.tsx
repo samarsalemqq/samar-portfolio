@@ -7,8 +7,7 @@ import { ArrowLeft, ExternalLink, Github } from "lucide-react";
 import ProjectIcon from "@/components/ProjectIcon";
 import TechBadge from "@/components/TechBadge";
 import { getProjectBySlug, projects } from "@/data/projects";
-import { localizeProject } from "@/data/projects.ar";
-import { getDictionary, getLang } from "@/lib/preferences";
+import { getDictionary } from "@/lib/preferences";
 
 interface ProjectPageProps {
   params: {
@@ -38,7 +37,7 @@ export function generateMetadata({
     };
   }
 
-  const project = localizeProject(found, getLang());
+  const project = found;
 
   return {
     title: project.title,
@@ -62,7 +61,7 @@ export default function ProjectPage({
 
   const t = getDictionary();
   const copy = t.projectPage;
-  const project = localizeProject(found, getLang());
+  const project = found;
 
   const hasGithubLink =
     Boolean(project.links.github) &&
@@ -83,7 +82,6 @@ export default function ProjectPage({
           <ArrowLeft
             size={16}
             aria-hidden="true"
-            className="rtl:rotate-180"
           />
           {copy.back}
         </Link>
@@ -147,7 +145,7 @@ export default function ProjectPage({
         </div>
 
         {/* Technology stack */}
-        <div dir="ltr" className="mt-7 flex flex-wrap gap-2 rtl:justify-end">
+        <div className="mt-7 flex flex-wrap gap-2">
           {project.tech.map((tech) => (
             <TechBadge
               key={tech}

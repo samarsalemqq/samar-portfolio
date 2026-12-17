@@ -22,11 +22,9 @@ const STEP_MS = 2800;
 // Touch screens get a slow sway instead, and reduced motion keeps it still.
 export default function HeroPhone({
   apps,
-  rtl,
   labels,
 }: {
   apps: PhoneApp[];
-  rtl: boolean;
   labels: { pause: string; play: string; screenshot: string };
 }) {
   const screens = apps.flatMap((app, appIndex) =>
@@ -56,7 +54,7 @@ export default function HeroPhone({
     observer.observe(stage);
     if (reduce || !fine) return () => observer.disconnect();
 
-    const base = rtl ? 16 : -16;
+    const base = -16;
     let target = { x: 0, y: 0 };
     const now = { x: 0, y: 0 };
     let frame = 0;
@@ -82,7 +80,7 @@ export default function HeroPhone({
       if (frame) cancelAnimationFrame(frame);
       observer.disconnect();
     };
-  }, [rtl]);
+  }, []);
 
   // Next screen every few seconds, unless stopped, hovered or scrolled away.
   useEffect(() => {
@@ -110,7 +108,7 @@ export default function HeroPhone({
         <div
           ref={phoneRef}
           className={`phone ${still ? "" : "phone--sway"}`}
-          style={{ "--ry": `${rtl ? 16 : -16}deg` } as CSSProperties}
+          style={{ "--ry": "-16deg" } as CSSProperties}
         >
           {Array.from({ length: SLABS }, (_, i) => (
             <span key={i} className="phone-slab" style={{ "--i": i + 1 } as CSSProperties} />

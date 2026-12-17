@@ -1,23 +1,31 @@
 import type { Metadata } from "next";
-import { Readex_Pro } from "next/font/google";
+import { Instrument_Serif, Readex_Pro } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { dictionaries } from "@/data/i18n";
-import { getLang, getTheme } from "@/lib/preferences";
+import { dictionary as t } from "@/data/i18n";
+import { getTheme } from "@/lib/preferences";
 
-// One family for both languages, so Arabic and English feel like the same site.
+// Body text.
 const readex = Readex_Pro({
-  subsets: ["latin", "arabic"],
+  subsets: ["latin"],
   weight: ["300", "400", "500"],
   variable: "--font-readex",
   display: "swap",
 });
 
+// Editorial serif headings.
+const serif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-serif",
+  display: "swap",
+});
+
 export function generateMetadata(): Metadata {
-  const t = dictionaries[getLang()];
   return {
     metadataBase: new URL("https://samar-portfolio-mu.vercel.app"),
     title: {
@@ -47,20 +55,18 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const lang = getLang();
   const theme = getTheme();
 
   // The homepage sets data-motion on <html> before hydration.
   return (
     <html
-      lang={lang}
-      dir={lang === "ar" ? "rtl" : "ltr"}
+      lang="en"
       data-theme={theme}
-      className={readex.variable}
+      className={`${readex.variable} ${serif.variable}`}
       suppressHydrationWarning
     >
       <body className="min-h-screen bg-charcoal font-sans antialiased">
-        <Navbar lang={lang} theme={theme} />
+        <Navbar theme={theme} />
         <main>{children}</main>
         <Footer />
          <Analytics />
