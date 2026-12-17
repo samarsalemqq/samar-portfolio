@@ -1,7 +1,5 @@
-// All interface copy in both languages. Project text lives in projects.ts
-// (English) and projects.ar.ts (Arabic).
+// All interface copy. Project text lives in projects.ts.
 
-export type Lang = "en" | "ar";
 export type Theme = "dark" | "light";
 
 const en = {
@@ -24,13 +22,11 @@ const en = {
     github: "GitHub profile",
     linkedin: "LinkedIn profile",
     email: "Send an email",
-    switchLanguage: "Switch to Arabic",
     toLight: "Switch to light mode",
     toDark: "Switch to dark mode",
     projectGithub: "GitHub repository",
     projectLive: "App Store",
   },
-  languageToggle: "العربية",
   hero: {
     who: "Samar Alqahtani, Software Engineer",
     headline: "I design and build mobile apps",
@@ -150,147 +146,4 @@ const en = {
 
 export type Dictionary = typeof en;
 
-const ar: Dictionary = {
-  name: "سمر القحطاني",
-  title: "مهندسة برمجيات",
-  metaDescription:
-    "الملف المهني لسمر القحطاني، مهندسة برمجيات سعودية تبني تطبيقات iOS وتطبيقات React Native ومنتجات تقوم على تصميم تجربة المستخدم.",
-  nav: {
-    home: "الرئيسية",
-    projects: "المشاريع",
-    experience: "الخبرات",
-    about: "عني",
-    skills: "المهارات",
-    contact: "تواصل",
-  },
-  a11y: {
-    backToTop: "العودة إلى الأعلى",
-    openMenu: "فتح القائمة",
-    closeMenu: "إغلاق القائمة",
-    github: "حساب GitHub",
-    linkedin: "حساب LinkedIn",
-    email: "إرسال بريد إلكتروني",
-    switchLanguage: "Switch to English",
-    toLight: "التبديل إلى المظهر الفاتح",
-    toDark: "التبديل إلى المظهر الداكن",
-    projectGithub: "مستودع GitHub",
-    projectLive: "App Store",
-  },
-  languageToggle: "EN",
-  hero: {
-    who: "سمر القحطاني، مهندسة برمجيات",
-    headline: "أصمّم وأطوّر تطبيقات الجوال",
-    lead: "تطبيقات iOS أصلية بـSwiftUI، وتطبيقات متعددة المنصات بـReact Native.",
-    viewProjects: "شاهد مشاريعي",
-    downloadCv: "حمّل السيرة الذاتية",
-    pauseScreens: "إيقاف الشاشات",
-    playScreens: "تشغيل الشاشات",
-  },
-  projects: {
-    title: "مشاريع مختارة",
-    description: "تطبيقات جوال ومنتجات رقمية بنيتها في عملي وفي مشاريعي الشخصية.",
-    viewProject: "عرض المشروع",
-    viewCaseStudy: "عرض دراسة الحالة",
-  },
-  projectStatus: {
-    "Featured Project": "مشروع مميز",
-    "Published on App Store": "منشور على App Store",
-    "Graduation Project": "مشروع تخرج",
-  },
-  projectPage: {
-    back: "العودة إلى المشاريع",
-    viewCode: "عرض الكود",
-    overview: "نظرة عامة",
-    myRole: "دوري ومسؤولياتي",
-    keyFeatures: "أبرز المزايا",
-    challenges: "التحديات التقنية",
-    learnings: "ما اكتسبته من التجربة",
-    screenshots: "لقطات من التطبيق",
-    screenshotAlt: "لقطة شاشة",
-    notFound: "المشروع غير موجود",
-  },
-  awards: {
-    title: "الجوائز",
-    items: [
-      {
-        title: "الميدالية الفضية في «سيف»",
-        event: "معرض ومسابقة الأمن والابتكار العالمية «سيف»",
-        year: "2026",
-        description:
-          "فاز فريق سهيل بالمركز الثاني.",
-        project: "suhail",
-        image: "/images/awards/saif-silver-medal.jpg",
-        imageAlt: "ميدالية «سيف» الفضية في علبتها أمام ملصق مشروع سهيل",
-      },
-    ],
-  },
-  experience: {
-    title: "أين عملت",
-    items: [
-      {
-        company: "مجمع الملك سلمان العالمي للغة العربية",
-        current: true,
-        roles: [
-          {
-            role: "مطوّرة تطبيقات جوال",
-            period: "يونيو 2026 – حتى الآن",
-            description:
-              "أعمل على تصميم وتطوير تطبيقات الجوال وتحسين التطبيقات القائمة، من خلال تنفيذ مزايا جديدة، وتطوير الواجهات وتجربة المستخدم، وبناء مكونات برمجية منظمة وقابلة للتوسع باستخدام React Native وExpo وTypeScript. أعمل على تكامل التطبيقات مع واجهات API والخدمات الخارجية، واختبار الوظائف ومعالجة الأخطاء، وإدارة إصدارات التطبيقات وتجهيزها للنشر عبر TestFlight وApp Store، بالتعاون مع فرق التصميم والتطوير والخدمات الخلفية.",
-            tech: ["React Native", "Expo", "TypeScript", "REST APIs", "SDK Integration", "Git", "TestFlight", "App Store"],
-          },
-          {
-            role: "متدربة تطوير تطبيقات الجوال (تمهير)",
-            period: "نوفمبر 2025 – مايو 2026",
-            description:
-              "شاركت في تصميم وتطوير عدة تطبيقات جوال، شمل ذلك إعادة تصميم وتحسين الواجهات وتجربة المستخدم، وبناء هياكل برمجية منظمة وقابلة للتوسع تسهّل صيانة التطبيقات وإضافة مزايا جديدة. كما عملت على تطوير وظائف تفاعلية، وتكامل التطبيقات مع واجهات REST APIs وخدمات Firebase، واختبار طلبات واستجابات API باستخدام Postman، وصولًا إلى تجهيز التطبيقات وإطلاقها.",
-            tech: ["React Native", "TypeScript", "Swift", "REST APIs", "Firebase", "Postman", "Figma"],
-          },
-        ],
-      },
-      {
-        company: "الشركة السعودية للكهرباء",
-        current: false,
-        roles: [
-          {
-            role: "متدربة تقنية معلومات",
-            period: "مارس 2025 – مايو 2025",
-            description:
-              "أكملت تدريبًا تعاونيًا بنظام التدوير بين عدة أقسام تقنية، شملت شبكات الحاسب والأمن السيبراني ومركز البيانات وتطوير الويب. اكتسبت خبرة عملية في مراقبة الشبكات ورصد الأعطال والإبلاغ عنها عبر أنظمة التذاكر، إلى جانب التعرّف على البنية التحتية التقنية والخوادم وأنظمة العدادات الذكية، والتعرّف على طبيعة العمل والعمليات التقنية في مختلف الأقسام.",
-            tech: ["Networking", "Cybersecurity", "Data Center", "Web Development", "Network Monitoring", "Ticketing Systems", "IT Infrastructure"],
-          },
-        ],
-      },
-    ],
-  },
-  about: {
-    title: "نبذة عني",
-    body: "خريجة تقنية معلومات ومهندسة برمجيات، شغوفة ببناء منتجات رقمية مدروسة تحل مشكلات حقيقية. تشمل خبرتي تطوير تطبيقات الجوال وتصميم الواجهات وتجربة المستخدم وربط واجهات البرمجة، مع خبرة عملية في بناء تطبيقات iOS الأصلية والتطبيقات متعددة المنصات. أستمتع بتعلّم التقنيات الجديدة باستمرار، واستكشاف الحوسبة السحابية والذكاء الاصطناعي، وصناعة برمجيات موثوقة وسهلة الاستخدام تضع المستخدم في المقام الأول.",
-  },
-  skills: {
-    title: "الأدوات والتقنيات",
-    description: "ما أعتمد عليه في تصميم المنتجات وبنائها.",
-    pauseMotion: "إيقاف الحركة",
-    playMotion: "تشغيل الحركة",
-    groups: {
-      mobile: "تطوير الجوال",
-      frontend: "الواجهات الأمامية",
-      backend: "الخوادم وقواعد البيانات",
-      cloud: "الحوسبة السحابية (AWS)",
-      design: "تصميم الواجهات وتجربة المستخدم",
-      tools: "الأدوات",
-    },
-  },
-  contact: {
-    title: "كل تطبيق بدأ برسالة",
-    body: "سواء كنت تبحث عن مطوّرة لفريقك أو لديك تطبيق تريد بناءه، أتولّاه من أول تصميم حتى الإطلاق.",
-    message: "مرحباً سمر، عندي فكرة…",
-    email: "أرسلها",
-  },
-  notFound: {
-    title: "الصفحة غير موجودة",
-    body: "الصفحة التي تبحث عنها غير موجودة أو ربما نُقلت.",
-    home: "العودة إلى الرئيسية",
-  },
-};
-
-export const dictionaries: Record<Lang, Dictionary> = { en, ar };
+export const dictionary: Dictionary = en;

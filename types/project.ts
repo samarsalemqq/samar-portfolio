@@ -22,6 +22,8 @@ export interface Project {
   /** Shorter list for the homepage card. Falls back to tech. */
   cardTech?: string[];
   description: string;
+  /** One standout fact shown big on the homepage row (an award, a number). */
+  highlight?: string;
   roleTitle: string;
   overview: string;
   problem: string;

@@ -6,6 +6,7 @@ import Awards from "@/components/Awards";
 import Skills from "@/components/Skills";
 import Contact from "@/components/Contact";
 import MotionDirector from "@/components/MotionDirector";
+import WordStrip from "@/components/WordStrip";
 
 // Runs before the sections paint, so content waiting to reveal on scroll
 // never flashes in first. If the motion script never loads, it comes back.
@@ -20,6 +21,7 @@ export default function HomePage() {
       <script dangerouslySetInnerHTML={{ __html: motionBoot }} />
       <MotionDirector />
       <Hero />
+      <WordStrip />
       <Projects />
       <Awards />
       <Experience />

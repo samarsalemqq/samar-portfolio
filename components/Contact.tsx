@@ -22,7 +22,7 @@ export default function Contact() {
           <span className="aurora-blob aurora-blob--teal" />
         </div>
 
-        <h2 className="text-balance text-4xl font-medium tracking-tight text-ink">
+        <h2 className="font-display text-balance text-5xl leading-[1.05] text-ink sm:text-6xl">
           {t.contact.title}
         </h2>
         <p className="mx-auto mt-4 max-w-md text-lg leading-relaxed text-muted">

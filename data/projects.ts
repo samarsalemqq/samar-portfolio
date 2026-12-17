@@ -4,6 +4,7 @@ import { Project } from "@/types/project";
 export const projects: Project[] = [
  {
   slug: "suhail",
+  highlight: "Silver medal · SAIF 2026",
   icon: "/images/projects/icons/suhail-icon.png",
   title: "Suhail",
   category: "iOS Application",
@@ -107,6 +108,7 @@ export const projects: Project[] = [
   },
   {
     slug: "riyadh-dictionary",
+  highlight: "120,000+ entries · Live on App Store",
     icon: "/images/projects/icons/riyadh-dictionary-icon.png",
     title: "Riyadh Dictionary",
     published: true,
@@ -218,6 +220,7 @@ export const projects: Project[] = [
   },
   {
  slug: "stepaware",
+  highlight: "Hardware · Built with Arduino",
  icon: "/images/projects/icons/stepaware-icon.png",
  iconIsLogo: true,
  galleryFramed: true,

@@ -1,13 +1,11 @@
 import Link from "next/link";
 import { siteConfig } from "@/data/siteConfig";
 import { projects } from "@/data/projects";
-import { localizeProject } from "@/data/projects.ar";
 import HeroPhone, { type PhoneApp } from "@/components/HeroPhone";
-import { getDictionary, getLang } from "@/lib/preferences";
+import { getDictionary } from "@/lib/preferences";
 
 export default function Hero() {
   const t = getDictionary();
-  const lang = getLang();
   const apps: PhoneApp[] = projects
     // Only phone apps belong on the phone; StepAware is a hardware project.
     .filter(
@@ -17,7 +15,6 @@ export default function Hero() {
         project.gallery.length > 0 &&
         project.category.includes("Application"),
     )
-    .map((project) => localizeProject(project, lang))
     .map((project) => ({
       slug: project.slug,
       title: project.title,
@@ -31,7 +28,7 @@ export default function Hero() {
     <section id="home" className="hero container-site">
       <div className="hero-pitch">
         <p className="mb-4 font-normal text-accent-light">{t.hero.who}</p>
-        <h1 className="text-balance text-[2.3rem] font-medium leading-[1.2] tracking-tight sm:text-5xl lg:text-[3.6rem] rtl:leading-[1.32]">
+        <h1 className="font-display text-balance text-[3.2rem] leading-[1] sm:text-7xl lg:text-[5.4rem]">
           {t.hero.headline}
         </h1>
         <p className="mt-5 max-w-[30em] text-balance text-muted max-lg:mx-auto sm:text-lg">
@@ -56,7 +53,6 @@ export default function Hero() {
 
       <HeroPhone
         apps={apps}
-        rtl={lang === "ar"}
         labels={{
           pause: t.hero.pauseScreens,
           play: t.hero.playScreens,

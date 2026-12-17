@@ -13,7 +13,7 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Desert night: deep navy (not black) + one sand-gold accent
+        // Plum night / cream paper, with one apricot accent
         charcoal: {
           DEFAULT: themed("night"),
           light: themed("surface"),
@@ -24,14 +24,15 @@ const config: Config = {
         soft: themed("soft"),
         muted: themed("muted"),
         accent: {
-          DEFAULT: "#d9a441", // sand gold
+          DEFAULT: themed("accent"), // apricot
           light: themed("sand-text"),
-          dark: "#b9862c",
-          ink: "#0d1320", // text sitting on the gold buttons, in both modes
+          dark: themed("accent-dark"),
+          ink: themed("accent-ink"), // text sitting on accent buttons, in both modes
         },
       },
       fontFamily: {
         sans: ["var(--font-readex, system-ui)", "system-ui", "sans-serif"],
+        display: ["var(--font-serif)", "Georgia", "serif"],
       },
       keyframes: {
         fadeUp: {

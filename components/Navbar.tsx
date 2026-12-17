@@ -2,10 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { Menu, X, Download, Github, Linkedin, Mail, Moon, Sun } from "lucide-react";
 import { siteConfig } from "@/data/siteConfig";
-import { dictionaries, type Dictionary, type Lang, type Theme } from "@/data/i18n";
+import { dictionary as t, type Dictionary, type Theme } from "@/data/i18n";
 
 const navId = (href: string) => href.replace("/#", "") as keyof Dictionary["nav"];
 const sectionIds = siteConfig.nav.map((item) => navId(item.href));
@@ -42,16 +41,8 @@ function IconButton({
 }
 
 // Sticky navbar with a mobile-friendly slide-down menu, a scrollspy
-// indicator, and the language and theme buttons.
-export default function Navbar({
-  lang,
-  theme: initialTheme,
-}: {
-  lang: Lang;
-  theme: Theme;
-}) {
-  const t = dictionaries[lang];
-  const router = useRouter();
+// indicator, and the theme button.
+export default function Navbar({ theme: initialTheme }: { theme: Theme }) {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeId, setActiveId] = useState("");
@@ -62,12 +53,6 @@ export default function Navbar({
     setTheme(next);
     document.documentElement.dataset.theme = next;
     saveCookie("theme", next);
-  };
-
-  // The server renders the text, so the page is refreshed in the new language.
-  const toggleLanguage = () => {
-    saveCookie("lang", lang === "en" ? "ar" : "en");
-    router.refresh();
   };
 
   // Add a subtle background/border once the user scrolls past the hero, and
@@ -157,14 +142,6 @@ export default function Navbar({
         </ul>
 
         <div className="flex items-center gap-1">
-          <button
-            type="button"
-            onClick={toggleLanguage}
-            aria-label={t.a11y.switchLanguage}
-            className={toolClass}
-          >
-            {t.languageToggle}
-          </button>
           <button
             type="button"
             onClick={toggleTheme}
